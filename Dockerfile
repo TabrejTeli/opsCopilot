@@ -21,6 +21,14 @@ ENV NODE_ENV=production
 
 COPY --from=builder --chown=node:node /app/dist/server.js ./dist/server.js
 
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    /usr/local/bin/npm \
+    /usr/local/bin/npx \
+    /usr/local/bin/corepack \
+    /usr/local/bin/yarn \
+    /usr/local/bin/yarnpkg \
+    /opt/yarn*
+
 USER node
 CMD ["node", "dist/server.js"]
 
