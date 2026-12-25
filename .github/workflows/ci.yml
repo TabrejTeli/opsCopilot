@@ -36,7 +36,10 @@ jobs:
 
       - name: Create placeholder .env and boot Compose stack
         run: |
-          touch .env
+          cat << 'EOF' > .env
+          JWT_ACCESS_SECRET=ci-test-access-secret-do-not-use-in-prod
+          JWT_REFRESH_SECRET=ci-test-refresh-secret-do-not-use-in-prod
+          EOF
           docker compose up -d --no-build --wait
 
       - name: Smoke test Nginx gateway and Incident API
