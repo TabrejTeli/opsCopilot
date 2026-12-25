@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: incident-api
-          image: opscopilot/incident-api:local
+          image: opscopilot/incident-api:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3001

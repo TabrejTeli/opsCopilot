@@ -8,6 +8,7 @@ import { createIncidentSchema } from './schemas/incident.schema';
 import { IncidentRepository } from './repositories/incident.repository';
 import { pool, closeDbPool } from './config/db';
 import { incidentQueue, closeIncidentQueue } from './config/queue';
+import { metricsMiddleware, metricsHandler } from "./metrics";
 import { logger } from './utils/logger';
 
 const app = express();
@@ -18,6 +19,9 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '10kb' }));
 app.use(correlationIdMiddleware);
+
+app.use(metricsMiddleware);
+app.get("/metrics", metricsHandler);
 
 app.use((_req, res, next) => {
     res.setHeader('X-Served-By', String(PORT));
