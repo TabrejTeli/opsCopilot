@@ -2,7 +2,7 @@ name: opscopilot-pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main, opscopilot]
   pull_request:
     branches: ["**"]
 
