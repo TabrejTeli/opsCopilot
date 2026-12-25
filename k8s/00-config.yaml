@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: opscopilot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opscopilot-config
+  namespace: opscopilot
+data:
+  REDIS_URL: "redis://redis:6379"
+  AUTH_PORT: "3002"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: opscopilot-secret
+  namespace: opscopilot
+type: Opaque
+stringData:
+  POSTGRES_USER: "opsadmin"
+  POSTGRES_PASSWORD: "opspassword"
+  DATABASE_URL: "postgres://opsadmin:opspassword@postgres:5432/opscopilot"
+  AUTH_DATABASE_URL: "postgres://opsadmin:opspassword@postgres:5432/opscopilot_auth"
+  JWT_ACCESS_SECRET: "k8s-local-access-secret-do-not-use-in-prod"
+  JWT_REFRESH_SECRET: "k8s-local-refresh-secret-do-not-use-in-prod"
+

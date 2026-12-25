@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: opscopilot-ingress
+  namespace: opscopilot
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /api/v1/incidents
+            pathType: Prefix
+            backend:
+              service:
+                name: incident-api
+                port:
+                  number: 3001
+          - path: /auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-gateway
+                port:
+                  number: 3002
+
