@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+.git
+.gitignore
+dist
+*.log
+nginx/nginx.conf
+
